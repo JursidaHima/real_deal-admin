@@ -1,0 +1,27 @@
+extends layout
+
+block content
+  h1 Edit Agent
+
+  .container
+    form(action=`/agents/edit/${agent._id}`, method="POST")
+      .form-group
+        label(for="name") Name
+        input#name(type="text", name="name", required, value=agent.name)
+      
+      .form-group
+        label(for="email") Email
+        input#email(type="email", name="email", required, value=agent.email)
+      
+      .form-group
+        label(for="phone") Phone
+        input#phone(type="text", name="phone", required, value=agent.phone)
+      
+      .form-group
+        label(for="imageUrl") Photo URL
+        input#imageUrl(type="url", name="imageUrl", required, value=agent.imageUrl)
+      
+      br
+      button.btn(type="submit") Update Agent
+      | 
+      a.btn.btn-danger(href="/agents") Cancel

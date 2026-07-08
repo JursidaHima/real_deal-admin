@@ -1,0 +1,27 @@
+extends layout
+
+block content
+  h1 Welcome, #{user}
+  p Here are some updates from your Real_Deal  Admin dashboard.
+
+  .container
+    h2 Dashboard Overview
+    .sub-container
+      p #[strong Properties:] #{propertyCount}
+    .sub-container
+      p #[strong Agents:] #{agentCount}
+
+  .container
+    h2 Manage Your Content
+    p Jump into managing your listings or your agents.
+    a.btn.btn-primary(href="/properties") Manage Properties
+    | 
+    a.btn.btn-primary(href="/agents") Manage Agents
+
+  .container
+    h2 API Endpoints
+    ul
+      li
+        p #[strong GET] /api/properties
+      li
+        p #[strong GET] /api/agents

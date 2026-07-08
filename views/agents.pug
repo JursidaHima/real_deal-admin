@@ -1,0 +1,52 @@
+extends layout
+
+block content
+  h1 Agent Management Dashboard
+
+  .container
+    h2 Add New Agent
+    form(action="/agents/add", method="POST")
+      .form-group
+        label(for="name") Name
+        input#name(type="text", name="name", required)
+      
+      .form-group
+        label(for="email") Email
+        input#email(type="email", name="email", required)
+      
+      .form-group
+        label(for="phone") Phone
+        input#phone(type="text", name="phone", required)
+      
+      .form-group
+        label(for="imageUrl") Photo URL
+        input#imageUrl(type="url", name="imageUrl", required)
+      
+      button.btn(type="submit") Save Agent
+
+  .container
+    h2 Current Agents
+    if agents.length === 0
+      p No agents yet. Add your first agent.
+    else
+      table.properties-table
+        thead
+          tr
+            th Photo
+            th Name
+            th Email
+            th Phone
+            th Actions
+        tbody
+          each agent in agents
+            tr
+              td
+                img(src=agent.imageUrl, alt='Agent Photo', width='50', height='50')
+              td= agent.name
+              td #{agent.email}
+              td #{agent.phone}
+              td
+                .action-buttons
+                  a.btn(href=`/agents/edit/${agent._id}`) Edit
+                  form(action=`/agents/delete/${agent._id}`, method="POST", onsubmit="return confirm('Delete this agent?');")
+                    button.btn.btn-danger(type="submit") Delete

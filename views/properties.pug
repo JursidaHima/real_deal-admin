@@ -1,0 +1,70 @@
+extends layout
+
+block content
+  h1 Property Management Dashboard
+
+  .container
+    h2 Add New Property
+    form(action="/properties/add", method="POST")
+      .form-group
+        label(for="title") Title
+        input#title(type="text", name="title", required)
+      
+      .form-group
+        label(for="price") Price ($)
+        input#price(type="number", name="price", required)
+      
+      .form-group
+        label(for="location") Location
+        input#location(type="text", name="location", required)
+      
+      .form-group
+        label(for="type") Property Type
+        select#type(name="type")
+          option(value="Condo") Condo
+          option(value="House") House
+          option(value="Townhouse") Townhouse
+      
+      .form-group
+        label(for="status") Status
+        select#status(name="status")
+          option(value="Active") Active
+          option(value="Draft") Draft
+          option(value="Sold") Sold
+      
+      .form-group
+        label(for="imageUrl") Image URL
+        input#imageUrl(type="url", name="imageUrl", required)
+      
+      button.btn(type="submit") Save Property
+
+  .container
+    h2 Current Properties
+    if properties.length === 0
+      p No properties yet. Add your first listing.
+    else
+      table.properties-table
+        thead
+          tr
+            th Image
+            th Title
+            th Price
+            th Location
+            th Type
+            th Status
+            th Actions
+        tbody
+          each prop in properties
+            tr
+              td
+                img(src=prop.imageUrl, alt='Property Image', width='50', height='50')
+              td= prop.title
+              td $#{prop.price}
+              td #{prop.location}
+              td #{prop.type}
+              td #{prop.status}
+              td
+                .action-buttons
+                  a.btn(href=`/properties/edit/${prop._id}`) Edit
+                  form(action=`/properties/delete/${prop._id}`, method="POST", onsubmit="return confirm('Delete this listing?');")
+                    button.btn.btn-danger(type="submit") Delete

@@ -1,0 +1,30 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    title #{title} | Real_Deal Admin
+    link(rel="stylesheet", href="/css/style.css")
+  body
+    if user
+      div#wrapper
+        // Sidebar
+        div#sidebar-wrapper
+          h3 Real_Deal Admin
+          nav
+            ul
+              li
+                a(href="/") Dashboard
+              li
+                a(href="/properties") Properties
+              li
+                a(href="/agents") Agents
+              li
+                a(href="/logout") Logout
+
+        // Page Content
+        div#page-content-wrapper
+          block content
+    else
+      // No sidebar for login/register pages — no padded wrapper either,
+      // so .auth-page can go edge-to-edge
+      block content

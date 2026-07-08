@@ -1,0 +1,41 @@
+extends layout
+
+block content
+  h1 Edit Property
+
+  .container
+    form(action=`/properties/edit/${property._id}`, method="POST")
+      .form-group
+        label(for="title") Title
+        input#title(type="text", name="title", required, value=property.title)
+      
+      .form-group
+        label(for="price") Price ($)
+        input#price(type="number", name="price", required, value=property.price)
+      
+      .form-group
+        label(for="location") Location
+        input#location(type="text", name="location", required, value=property.location)
+      
+      .form-group
+        label(for="type") Property Type
+        select#type(name="type")
+          option(value="Condo", selected=property.type === "Condo") Condo
+          option(value="House", selected=property.type === "House") House
+          option(value="Townhouse", selected=property.type === "Townhouse") Townhouse
+      
+      .form-group
+        label(for="status") Status
+        select#status(name="status")
+          option(value="Active", selected=property.status === "Active") Active
+          option(value="Draft", selected=property.status === "Draft") Draft
+          option(value="Sold", selected=property.status === "Sold") Sold
+      
+      .form-group
+        label(for="imageUrl") Image URL
+        input#imageUrl(type="url", name="imageUrl", required, value=property.imageUrl)
+      
+      br
+      button.btn(type="submit") Update Property
+      | 
+      a.btn.btn-danger(href="/properties") Cancel
