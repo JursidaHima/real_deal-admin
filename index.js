@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import path from "path";
 import session from "express-session"; //for session management
 import { scryptSync } from "crypto"; //for password hashing
+import cors from "cors"; //for cors
 
 import Property from "./models/property.js";
 import Agent from "./models/agent.js";
@@ -13,6 +14,7 @@ dotenv.config();
 
 //set up Express object
 const app = express();
+app.use(cors({ origin: "*" })); //This allows any website to fetch your public API endpoints
 
 // MongoDB Atlas Connection
 mongoose
